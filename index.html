@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERB — Tea Ritual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<script src="script.js" defer></script>
+<body>
+
+<!-- SVG стрілка (використовується багаторазово) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 26 12"><path d="M0 6h25M20 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+</svg>
+
+<!-- 01 HERO -->
+<section class="hero" id="top">
+  <header class="header">
+    <a href="#top" class="logo" aria-label="HERB">HERB</a>
+    <input type="checkbox" id="menu" hidden>
+    <nav class="nav" aria-label="Головне меню">
+      <a href="#collection">Колекція</a>
+      <a href="#about">Про нас</a>
+      <a href="#checkout">Доставка</a>
+    </nav>
+    <div class="icons">
+      <svg viewBox="0 0 24 24" aria-label="Пошук"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>
+      <svg viewBox="0 0 24 24" aria-label="Кошик"><rect x="4" y="8" width="16" height="12" rx="1"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>
+      <label for="menu" class="burger" aria-label="Меню"><span></span></label>
+    </div>
+  </header>
+
+  <div class="hero-text">
+    <p class="label">01 / Авторські чайні суміші</p>
+    <h1 class="title">Tea<br>Ritual</h1>
+    <p>Більше, ніж напій.<br>Це момент, коли ти зупиняєшся, щоб відчути себе.</p>
+    <a href="#collection" class="link">переглянути колекцію <svg class="arrow"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="hero-art"><div class="art" role="img" aria-label="Квітка"></div></div>
+</section>
+
+<!-- 02 COLLECTION -->
+<section class="collection" id="collection">
+  <div class="sec-head">
+    <h2 class="title">Our collection</h2>
+    <p class="label">02 / колекція</p>
+  </div>
+  <div class="cards cards-4">
+    <!-- Картка 1: Calm -->
+    <a href="#" class="card card-tall" aria-label="Calm">
+      <div class="card-img" style="background-image: url('img/collection-calm.jpg')"></div>
+      <div class="card-content">
+        <span class="card-number">01 / Calm</span>
+        <h3 class="card-title">ромашка, лаванда, пелюстки лотоса</h3>
+      </div>
+      <svg class="arrow"><use href="#arrow"/></svg>
+    </a>
+
+    <!-- Картка 2: Focus -->
+    <a href="#" class="card card-tall" aria-label="Focus">
+      <div class="card-img" style="background-image: url('img/collection-focus.jpg')"></div>
+      <div class="card-content">
+        <span class="card-number">02 / Focus</span>
+        <h3 class="card-title">зелений чай, м'ята, лемонграс</h3>
+      </div>
+      <svg class="arrow"><use href="#arrow"/></svg>
+    </a>
+
+    <!-- Картка 3: Warm -->
+    <a href="#" class="card card-tall" aria-label="Warm">
+      <div class="card-img" style="background-image: url('img/collection-warm.jpg')"></div>
+      <div class="card-content">
+        <span class="card-number">03 / Warm</span>
+        <h3 class="card-title">імбир, кориця, апельсинова цедра</h3>
+      </div>
+      <svg class="arrow"><use href="#arrow"/></svg>
+    </a>
+
+    <!-- Картка 4: Night -->
+    <a href="#" class="card card-tall" aria-label="Night">
+      <div class="card-img" style="background-image: url('img/collection-night.jpg')"></div>
+      <div class="card-content">
+        <span class="card-number">04 / Night</span>
+        <h3 class="card-title">ройбуш, троянда, липа</h3>
+      </div>
+      <svg class="arrow"><use href="#arrow"/></svg>
+    </a>
+  </div>
+</section>
+
+
+
+
+<!-- 03 ABOUT -->
+<section class="about" id="about">
+  <!-- Фонове відео -->
+  <video class="about-video" autoplay muted loop playsinline>
+    <source src="img/about-bg.mp4" type="video/mp4">
+    Ваш браузер не підтримує відео.
+  </video>
+
+  <div class="art" role="img" aria-label="Квітка"></div>
+  <div class="about-top">
+    <h2 class="title">Part two</h2>
+    <p class="label">03 / про нас</p>
+  </div>
+  <p class="about-text">Ми створюємо авторські чайні суміші з натуральних трав, квітів та фруктів. Кожна суміш має свій настрій, свій характер, свою історію.</p>
+  <h3 class="title our-tea">Our tea</h3>
+  <a href="#" class="link">Дізнатися більше <svg class="arrow"><use href="#arrow"/></svg></a>
+</section>
+
+<!-- 04 INGREDIENTS -->
+<section class="ingredients">
+  <h2 class="title vertical">Ingredients</h2>
+  <div class="ing-body">
+    <p class="label">04 / інгредієнти</p>
+
+    <div class="price-cards">
+
+      <article class="price-card">
+        <h3 class="price-name">Проба</h3>
+        <p class="price-amount">120 <span>грн</span></p>
+        <ul class="price-list">
+          <li>Ромашка, 20 г</li>
+          <li>Лаванда, 20 г</li>
+          <li>М'ята, 20 г</li>
+        </ul>
+        <a href="#checkout" class="price-btn">Замовити</a>
+      </article>
+
+      <article class="price-card featured">
+        <span class="price-badge">Найпопулярніший</span>
+        <h3 class="price-name">Повний букет</h3>
+        <p class="price-amount">320 <span>грн</span></p>
+        <ul class="price-list">
+          <li>Усі 6 інгредієнтів по 30 г</li>
+          <li>Імбир і пелюстки троянди</li>
+          <li>Зелений чай преміум</li>
+          <li>Рецепти суміші в подарунок</li>
+        </ul>
+        <a href="#checkout" class="price-btn">Замовити</a>
+      </article>
+
+      <article class="price-card">
+        <h3 class="price-name">Подарунковий</h3>
+        <p class="price-amount">580 <span>грн</span></p>
+        <ul class="price-list">
+          <li>6 інгредієнтів по 50 г</li>
+          <li>Дерев'яна скринька</li>
+          <li>Листівка з побажанням</li>
+        </ul>
+        <a href="#checkout" class="price-btn">Замовити</a>
+      </article>
+
+    </div>
+        </div> <!-- кінець .price-cards -->
+
+    <div class="ing-table-wrap">
+      <table class="ing-table">
+        <caption>Що всередині</caption>
+        <thead>
+          <tr>
+            <th>Інгредієнт</th>
+            <th>Смак</th>
+            <th>Ефект</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ромашка</td><td>м'який, медовий</td><td>спокій</td></tr>
+          <tr><td>Лаванда</td><td>квітковий</td><td>розслаблення</td></tr>
+          <tr><td>М'ята</td><td>свіжий</td><td>фокус</td></tr>
+          <tr><td>Імбир</td><td>гострий, теплий</td><td>тепло</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div> <!-- кінець .ing-body -->
+
+
+  <div class="ing-table-wrap">
+    <table class="ing-table">
+    
+    </table>
+  </div>
+
+  <div class="art" role="img" aria-label="Чорнильні квіти"></div>
+</section>
+  </div>
+  <div class="art" role="img" aria-label="Чорнильні квіти"></div>
+</section>
+
+<!-- 05 SHOP -->
+<!-- 05 SHOP -->
+<section class="shop">
+  <div class="art smoke"></div>
+  <div class="art mountains"></div>
+  <h2 class="title">Shop</h2>
+  <p class="label">05 / магазин</p>
+  <div class="cards cards-3">
+    <article class="product">
+      <div class="card card-sq" style="background-image: url('img/shop-pack-1.jpg')">
+        <button class="plus" aria-label="Додати в кошик">+</button>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Calm</h3>
+        <span class="product-price">180 грн</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="card card-sq" style="background-image: url('img/shop-pack-2.jpg')">
+        <button class="plus" aria-label="Додати в кошик">+</button>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Focus</h3>
+        <span class="product-price">190 грн</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="card card-sq" style="background-image: url('img/shop-pack-3.jpg')">
+        <button class="plus" aria-label="Додати в кошик">+</button>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Warm</h3>
+        <span class="product-price">185 грн</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="card card-sq" style="background-image: url('img/shop-pack-4.jpg')">
+        <button class="plus" aria-label="Додати в кошик">+</button>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Night</h3>
+        <span class="product-price">175 грн</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="card card-sq" style="background-image: url('img/shop-pack-5.jpg')">
+        <button class="plus" aria-label="Додати в кошик">+</button>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Green Mint</h3>
+        <span class="product-price">170 грн</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="card card-sq" style="background-image: url('img/shop-pack-6.jpg')">
+        <button class="plus" aria-label="Додати в кошик">+</button>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Rose Garden</h3>
+        <span class="product-price">195 грн</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="checkout" id="checkout">
+  <div class="checkout-top">
+    <h2 class="title big">Part three</h2>
+    <p class="label">06 / оформлення</p>
+  </div>
+
+  <div class="checkout-wrap">
+    <div class="lily"><div class="art" role="img" aria-label="Лілія"></div></div>
+
+    <div class="order-col">
+      <form class="order" id="orderForm" action="https://formspree.io/f/mppdnjbe" method="POST" novalidate>
+
+        <fieldset class="blend">
+          <legend>Обери суміш</legend>
+          <div class="chips">
+            <label><input type="radio" name="blend" value="Calm" checked><span>Calm</span></label>
+            <label><input type="radio" name="blend" value="Focus"><span>Focus</span></label>
+            <label><input type="radio" name="blend" value="Warm"><span>Warm</span></label>
+            <label><input type="radio" name="blend" value="Night"><span>Night</span></label>
+          </div>
+        </fieldset>
+
+        <div class="o-wrap">
+          <label for="oName">Ім’я</label>
+          <input class="o-field" id="oName" type="text" name="name" autocomplete="name" placeholder="Тарас Шевченко">
+          <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="o-wrap">
+          <label for="oEmail">Email</label>
+          <input class="o-field" id="oEmail" type="email" name="email" autocomplete="email" placeholder="email@gmail.com">
+          <span class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="o-wrap">
+          <label for="oAddress">Адреса доставки</label>
+          <input class="o-field" id="oAddress" type="text" name="address" autocomplete="street-address" placeholder="Місто, вулиця, будинок">
+          <span class="error" aria-live="polite"></span>
+        </div>
+
+        <button class="o-btn" type="submit"><span>замовити</span> <svg class="arrow" width="26" height="12"><use href="#arrow"/></svg></button>
+        <p class="form-status" id="formStatus" role="status"></p>
+        <p class="order-note">Ми зв’яжемося з вами для підтвердження замовлення</p>
+      </form>
+
+      <p class="title your-tea">Your tea</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p class="tagline">Крафтовий чай для твоїх особливих моментів</p>
+    <div class="navi">
+      <h3>Навігація</h3>
+      <ul>
+        <li><a href="#about">Про нас</a></li>
+        <li><a href="#checkout">Доставка та оплата</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="contacts">
+      <h3>Контакти</h3>
+      <ul>
+        <li><a href="tel:+380">+380**********</a></li>
+        <li><a href="mailto:Turok_Nika@sa.21">Turok_Nika@sa.21</a></li>
+      </ul>
+    </div>
+  </footer>
+</section>
+
+
+</body>
+</html>

@@ -1,0 +1,1704 @@
+/* ===== Базове ===== */
+:root{
+  --black:#000;
+  --white:#fff;
+  --grey:#d9d9d9;
+  --line:#8a8a8a;
+  --pad:clamp(20px,3.5vw,40px);
+  --display:'Bebas Neue','Impact',sans-serif;
+  --text:'Noto Sans','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--text);color:var(--black);background:var(--white);font-size:16px;line-height:1.35;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+section{position:relative;padding:var(--pad)}
+.label{font-size:15px}
+.title{font-family:var(--display);font-weight:400;line-height:.95;text-transform:uppercase}
+.link{display:inline-flex;align-items:center;gap:18px;font-size:17px}
+.arrow{width:26px;height:12px;flex:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+
+/* Місця для картинок: поклади свої файли в папку img/ */
+.art{position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain;background-position:center}
+
+/* ===== 01 HERO ===== */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto 1fr;padding-bottom:0}
+.header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:3}
+.logo{font-family:var(--display);font-size:46px;letter-spacing:.38em;line-height:1}
+.nav{display:flex;gap:clamp(24px,4vw,60px);font-size:17px;margin-right:auto;margin-left:clamp(20px,3vw,40px)}
+.icons{display:flex;gap:22px;align-items:center}
+.icons svg{width:22px;height:22px;stroke:#000;fill:none;stroke-width:1.5}
+.burger{display:none;background:none;border:0;width:28px;height:20px;position:relative;cursor:pointer}
+.burger span,.burger::before,.burger::after{content:"";position:absolute;left:0;right:0;height:2px;background:#000}
+.burger::before{top:0}.burger span{top:9px}.burger::after{bottom:0}
+.hero-text{padding:30px 0 60px 0;display:flex;flex-direction:column;position:relative;z-index:2}
+.hero-text .label{margin-top:8px}
+.hero h1{font-size:clamp(90px,11vw,130px);margin:28px 0 0 36px}
+.hero-text p{margin-top:36px;font-size:17px;line-height:1.5;max-width:300px}
+.hero-text .link{margin-top:auto;padding-top:80px;padding-left:6px}
+.hero-art{min-height:520px;position:relative}
+.hero-art .art{inset:-60px calc(var(--pad) * -1) 0 -40px;background-image:url('img/flower-hero.png');background-size:cover;background-position:left center}
+
+/* ===== 02 COLLECTION ===== */
+.collection{padding-top:70px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sec-head .title{font-size:clamp(44px,5vw,56px)}
+.cards{display:grid;gap:clamp(16px,3vw,48px);margin-top:50px}
+.cards-4{grid-template-columns:repeat(4,1fr)}
+.card{border:1px solid var(--line);background:#fff center/cover no-repeat;position:relative;display:block}
+.card-tall{aspect-ratio:170/265}
+.card .arrow{position:absolute;left:28px;bottom:26px}
+.card-sq{aspect-ratio:1/1}
+.card .plus{position:absolute;right:30px;bottom:18px;font-size:30px;font-weight:400;line-height:1;background:none;border:0;cursor:pointer}
+
+/* ===== 03 ABOUT ===== */
+.about{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:40px;padding-bottom:50px}
+.about .art{left:-30px;top:60px;width:min(46vw,520px);aspect-ratio:1/1;background-image:url('img/flower-about.png')}
+.about-top{grid-column:2;text-align:right;padding-top:10px}
+.about-top .title{font-size:clamp(70px,9vw,96px)}
+.about-top .label{margin-right:10px}
+.about-text{grid-column:2;align-self:center;font-size:17px;line-height:1.45;max-width:340px;margin-top:80px}
+.about .our-tea{grid-column:1;grid-row:3;align-self:end;font-size:clamp(50px,6vw,64px)}
+.about .link{grid-column:2;grid-row:3;align-self:end;justify-self:end;margin-right:70px;margin-bottom:10px}
+
+/* ===== 04 INGREDIENTS ===== */
+.ingredients{min-height:80vh;display:grid;grid-template-columns:90px 1fr;padding-right:0}
+.vertical{font-family:var(--display);font-size:clamp(54px,6vw,70px);letter-spacing:.12em;writing-mode:vertical-rl;transform:rotate(180deg);line-height:1;text-align:left;align-self:center;justify-self:center}
+.ing-body{position:relative;z-index:2}
+.ing-body .label{margin-bottom:34px}
+.circles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 58px;max-width:560px}
+.circle{border:1px solid var(--line);border-radius:50%;aspect-ratio:140/128;background:#fff center/cover no-repeat}
+.ingredients .art{right:0;top:20px;bottom:0;width:min(30vw,260px);background-image:url('img/flowers-ink.png');background-position:right bottom;background-size:contain}
+
+/* ===== 05 SHOP ===== */
+.shop{min-height:100vh;padding-top:30px;overflow:hidden}
+.shop .title{font-size:clamp(52px,6vw,64px)}
+.shop .label{font-size:15px;margin-top:6px}
+.cards-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;margin:60px auto 0;gap:clamp(24px,6vw,76px) clamp(24px,6vw,76px);position:relative;z-index:2}
+.shop .smoke{right:0;top:0;width:min(20vw,180px);height:340px;background-image:url('img/smoke.png');background-position:right top}
+.shop .mountains{left:0;right:0;bottom:0;height:75%;background-image:url('img/mountains.png');background-size:100% auto;background-position:center bottom;z-index:1;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+.shop .cards-3 .card{background-color:rgba(255,255,255,.35)}
+
+/* ===== 06 CHECKOUT ===== */
+.checkout{padding-bottom:0}
+.checkout-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;min-height:520px;position:relative}
+.checkout .title.big{font-size:clamp(56px,7vw,80px)}
+.checkout .label{text-align:right;align-self:center}
+.checkout-top{display:flex;justify-content:space-between;align-items:center}
+.lily{position:relative;min-height:380px}
+.lily .art{left:calc(var(--pad) * -1);top:0;bottom:0;width:100%;background-image:url('img/lily.png');background-position:left center}
+.form{display:flex;flex-direction:column;gap:46px;padding-top:50px;max-width:420px}
+.field{border:0;border-bottom:2px solid #000;padding:0 0 12px;font:17px var(--text);background:none;border-radius:0;width:100%}
+.field::placeholder{color:#000;opacity:1}
+.btn{background:#000;color:#fff;border:0;height:44px;font:17px var(--text);display:flex;align-items:center;justify-content:center;gap:14px;cursor:pointer;margin-top:10px}
+.btn .arrow{stroke:#fff}
+.your-tea{font-size:clamp(56px,7vw,80px);text-align:right;margin-top:auto;line-height:.9}
+
+/* ===== FOOTER ===== */
+.footer{background:var(--grey);margin:0 calc(var(--pad) * -1);padding:26px var(--pad) 36px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;align-items:start}
+.footer h3{font-weight:400;font-size:22px;margin-bottom:12px}
+.footer .tagline{font-size:22px;line-height:1.4;max-width:280px}
+.footer li{font-size:17px;padding-left:16px;position:relative;margin-bottom:4px}
+.footer li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#000}
+.footer .contacts h3,.footer .navi h3{text-align:left}
+
+/* ===== ПЛАНШЕТ ===== */
+@media (max-width:1024px){
+  .cards-4{grid-template-columns:repeat(2,1fr)}
+  .card-tall{aspect-ratio:3/4}
+  .footer{grid-template-columns:1fr 1fr}
+  .footer .tagline{grid-column:1/-1;max-width:none}
+}
+
+/* ===== ТЕЛЕФОН ===== */
+@media (max-width:768px){
+  :root{--pad:18px}
+  .logo{font-size:34px;letter-spacing:.3em}
+  .burger{display:block;order:3}
+  .icons{margin-left:auto}
+  .nav{display:none;position:absolute;top:100%;left:calc(var(--pad) * -1);right:calc(var(--pad) * -1);background:#fff;flex-direction:column;gap:0;margin:0;padding:10px var(--pad) 20px;border-bottom:1px solid var(--line)}
+  .nav a{padding:12px 0;font-size:19px}
+  #menu:checked ~ .nav{display:flex}
+
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-text{padding:30px 0 10px}
+  .hero h1{margin-left:0;font-size:clamp(84px,26vw,120px)}
+  .hero-text .link{padding-top:40px;margin-top:0}
+  .hero-art{min-height:380px;margin:0 calc(var(--pad) * -1)}
+  .hero-art .art{inset:0;background-position:center}
+
+  .collection{padding-top:50px}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .cards{margin-top:28px}
+  .card .arrow{left:18px;bottom:16px}
+
+  .about{display:flex;flex-direction:column;min-height:auto;gap:24px;padding-top:40px}
+  .about-top{text-align:left;order:1}
+  .about .art{position:relative;left:auto;top:auto;width:100%;max-width:340px;order:2;margin:0 auto -10px;height:auto}
+  .about-text{order:3;margin-top:0;max-width:none}
+  .about .link{order:4;margin:0}
+  .about .our-tea{order:5;margin-top:20px}
+
+  .ingredients{grid-template-columns:56px 1fr;min-height:auto;padding-bottom:200px}
+  .vertical{font-size:44px;align-self:start;margin-top:30px}
+  .circles{gap:20px 18px}
+  .ingredients .art{width:46vw;height:220px;top:auto;bottom:0;background-position:right bottom}
+
+  .shop{min-height:auto;padding-bottom:230px}
+  .cards-3{grid-template-columns:repeat(2,1fr);margin-top:36px;gap:18px}
+  .shop .smoke{width:90px;height:200px}
+  .shop .mountains{height:220px}
+
+  .checkout-wrap{grid-template-columns:1fr;min-height:auto;gap:10px}
+  .lily{min-height:260px;order:2}
+  .lily .art{left:0;background-position:center;background-size:contain}
+  .form{max-width:none;gap:34px;padding-top:30px}
+  .your-tea{margin-top:10px}
+
+  .footer{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .footer .tagline{font-size:20px}
+  .footer h3{font-size:19px}
+  .footer li{font-size:15px}
+}
+
+@media (max-width:420px){
+  .footer{grid-template-columns:1fr}
+  .circles{gap:14px 12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== ТЕЛЕФОН: компактніше (менші шрифти й відступи) ===== */
+@media (max-width:768px){
+  body{font-size:14px}
+  .label{font-size:13px}
+  .link{font-size:15px;gap:14px}
+
+  .logo{font-size:28px}
+  .header{gap:12px}
+
+  .hero-text{padding:18px 0 0}
+  .hero h1{font-size:clamp(60px,18vw,80px);margin-top:14px}
+  .hero-text p{font-size:15px;margin-top:18px;max-width:none}
+  .hero-text .link{padding-top:22px}
+  .hero-art{min-height:240px}
+
+  section{padding-top:28px;padding-bottom:28px}
+  .collection{padding-top:32px}
+  .sec-head .title{font-size:38px}
+  .cards{margin-top:18px;gap:12px}
+  .card-tall{aspect-ratio:4/5}
+
+  .about{gap:16px}
+  .about-top .title{font-size:54px}
+  .about .art{max-width:220px;margin-bottom:0}
+  .about-text{font-size:15px}
+  .about .our-tea{font-size:40px;margin-top:6px}
+
+  .ingredients{grid-template-columns:44px 1fr;padding-bottom:150px}
+  .vertical{font-size:34px;margin-top:20px}
+  .ing-body .label{margin-bottom:18px}
+  .circles{gap:12px}
+  .ingredients .art{height:170px}
+
+  .shop{padding-bottom:160px}
+  .shop .title{font-size:44px}
+  .cards-3{margin-top:22px;gap:12px}
+  .card .plus{right:14px;bottom:10px;font-size:24px}
+  .shop .mountains{height:200px;background-size:auto 100%;background-position:center bottom}
+
+  .checkout{padding-bottom:0}
+  .checkout .title.big{font-size:44px}
+  .checkout-wrap{gap:0;min-height:0}
+  .form{gap:22px;padding-top:18px}
+  .field{font-size:15px;padding-bottom:8px}
+  .btn{font-size:15px;height:40px}
+  .your-tea{font-size:44px;margin-top:8px}
+  .lily{min-height:180px}
+
+  .footer{padding-top:20px;padding-bottom:24px;gap:16px 12px}
+  .footer .tagline{font-size:17px}
+  .footer h3{font-size:16px;margin-bottom:8px}
+  .footer li{font-size:14px}
+}
+
+/* ===== ТЕЛЕФОН: картинки поруч із текстом, як на дизайні ===== */
+@media (max-width:768px){
+  /* HERO: квітка великою плямою справа внизу, заходить за край екрана */
+  .hero-art{min-height:360px;margin:-60px calc(var(--pad) * -1) 0;position:relative;z-index:1}
+  .hero-art .art{inset:0;background-size:auto 100%;background-position:right center}
+
+  /* PART TWO: квітка зліва, текст справа, OUR TEA і посилання внизу */
+  .about{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"top top" "art text" "tea link";gap:0 12px;align-items:center;padding-bottom:24px}
+  .about-top{grid-area:top;text-align:right;order:0}
+  .about .art{grid-area:art;position:relative;left:auto;top:auto;order:0;width:calc(100% + var(--pad));max-width:none;margin:0 0 0 calc(var(--pad) * -1);aspect-ratio:1/1;height:auto;background-position:left center}
+  .about-text{grid-area:text;order:0;margin:0;font-size:14px;line-height:1.45}
+  .about .our-tea{grid-area:tea;order:0;align-self:end;margin:0;font-size:44px}
+  .about .link{grid-area:link;order:0;justify-self:end;align-self:end;margin:0 0 6px;font-size:14px;gap:10px}
+
+  /* SHOP: гори заходять під нижні картки */
+  .shop{padding-bottom:90px}
+  .shop .mountains{height:300px;background-size:cover;background-position:center bottom}
+  .shop .smoke{width:70px;height:170px}
+
+  /* PART THREE: форма зверху, лілія зліва + YOUR TEA справа знизу */
+  .checkout-wrap{grid-template-columns:1fr 1fr;align-items:end;gap:0 12px}
+  .checkout-wrap > div:last-child{display:contents !important}
+  .form{grid-column:1/-1;grid-row:1;max-width:none}
+  .lily{grid-column:1;grid-row:2;order:0;min-height:230px;margin-left:calc(var(--pad) * -1)}
+  .lily .art{left:0;background-size:contain;background-position:left bottom}
+  .your-tea{grid-column:2;grid-row:2;margin:0 0 10px;align-self:end;font-size:44px}
+}
+/* ТЕЛЕФОН: HERO — велика квітка справа, текст поверх неї */
+@media (max-width:768px){
+  .hero{
+    display:block;
+    position:relative;
+    min-height:auto;
+    padding-bottom:30px;
+  }
+  .hero-text{
+    position:relative;
+    z-index:2;
+    padding:18px 0 0;
+  }
+  .hero h1{
+    font-size:clamp(60px,18vw,80px);
+    margin:14px 0 0;
+  }
+  .hero-text p{
+    max-width:62%;
+    margin-top:18px;
+  }
+  .hero-text .link{
+    white-space:nowrap;
+    padding-top:24px;
+    margin-top:0;
+  }
+
+  .hero-art{
+    position:absolute;
+    z-index:1;
+    top:64px;                 /* одразу під шапкою */
+    right:0;
+    bottom:0;
+    width:78%;
+    min-height:0;
+    margin:0;
+  }
+  .hero-art .art{
+    inset:0;
+    background-size:contain;  /* квітка вся, без різкого обрізання зліва */
+    background-position:right center;
+  }
+}
+/* ===== INGREDIENTS: велика лотос-квітка в куті, за кружками ===== */
+.ingredients .art{
+  top:0;
+  bottom:0;
+  right:0;
+  width:min(52vw,640px);
+  background-position:right bottom;
+  background-size:contain;
+  z-index:0;
+}
+.circle{
+  background-color:rgba(255,255,255,.35);  /* квітка просвічує крізь кружки */
+}
+
+@media (max-width:768px){
+  .ingredients .art{
+    top:auto;
+    bottom:0;
+    width:80vw;
+    height:380px;
+    background-position:right bottom;
+  }
+  .ingredients{padding-bottom:160px}
+}
+/* INGREDIENTS (ПК): кружки по центру */
+@media (min-width:769px){
+  .circles{
+    margin-left:auto;
+    margin-right:auto;
+    max-width:640px;
+    transform:translateX(30px);   /* зсув вправо */
+  }
+}
+/* Стилі для карток колекції (картинка займає 70%) */
+.card-tall {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-img {
+  width: 100%;
+  height: 70%; /* Картинка тепер займає 70% висоти */
+  background-size: cover;
+  background-position: center;
+}
+
+.card-content {
+  padding: 10px 16px 36px; /* Відступи для тексту під картинкою */
+}
+
+/* Номер та назва (наприклад, 01 / Calm) */
+.card-number {
+  display: block;
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+  color: var(--black);
+}
+
+/* Склад / опис */
+.card-title {
+  font-family: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--black);
+}
+
+/* Положення стрілочки внизу */
+.card-tall .arrow {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Збільшуємо розмір іконки до 150px (було 120px або стиснуто) */
+.ingredients .circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+
+/* Обгортка іконки та стрілочки з підписом */
+.ing-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Блок зі стрілкою та текстом */
+.ing-pointer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Пунктирна стрілочка SVG */
+.dashed-arrow {
+  width: 42px;
+  height: 28px;
+  overflow: visible;
+}
+
+/* Текст на кінці стрілочки */
+.ing-label {
+  font-family: var(--text);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--black);
+  white-space: nowrap;
+}
+
+/* Напрямки для верхнього рядку (текст над стрілочкою) */
+.pos-top-left .ing-pointer,
+.pos-top-center .ing-pointer,
+.pos-top-right .ing-pointer {
+  margin-bottom: 8px;
+}
+
+/* Напрямки для нижнього рядку (текст під стрілочкою) */
+.pos-bottom-left .ing-pointer,
+.pos-bottom-center .ing-pointer,
+.pos-bottom-right .ing-pointer {
+  margin-top: 8px;
+}
+
+
+
+
+/* ===== 03 ABOUT ===== */
+.about {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 40px;
+  padding: var(--pad);
+  padding-bottom: 50px;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Фонове відео на всю секцію */
+.about-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Гарантуємо, що весь контент і квітка лежать поверх відео */
+.about > *:not(.about-video) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Квітка зліва (прибираємо білий фон через mix-blend-mode) */
+.about .art {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  width: min(46vw, 520px);
+  aspect-ratio: 1/1;
+  background-image: url('img/flower-about.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: left center;
+  align-self: center;
+  mix-blend-mode: multiply;
+}
+
+/* Верхній заголовок праворуч */
+.about-top {
+  grid-column: 2;
+  text-align: right;
+  padding-top: 10px;
+}
+.about-top .title {
+  font-size: clamp(70px, 9vw, 96px);
+}
+.about-top .label {
+  margin-right: 10px;
+}
+
+/* Текст посередині праворуч */
+.about-text {
+  grid-column: 2;
+  align-self: end; /* Зсуваємо текст нижче до нижньої частини сітки */
+  margin-bottom: 50px;
+  margin-left: 80px;  /* Додатковий відступ знизу, щоб підняти над посиланням */
+  font-size: 20px; /* Збільшили розмір шрифту (було 17px) */
+  font-weight: 450; /* Зробили жирнішим для кращої читабельності */
+  line-height: 1.5;
+  max-width: 380px;
+  color: #000000; /* Насичений чорний колір */
+} 
+
+/* OUR TEA знизу зліва */
+.about .our-tea {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+  font-size: clamp(50px, 6vw, 64px);
+}
+
+/* Посилання знизу праворуч */
+.about .link {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  justify-self: end;
+  margin-right: 70px;
+  margin-bottom: 10px;
+} 
+/* =====================================================
+   ФІНАЛЬНІ ВИПРАВЛЕННЯ (завжди в кінці файлу)
+   ===================================================== */
+
+/* ---------- ПК: SHOP — більші картки ---------- */
+@media (min-width:769px){
+  .cards-3{
+    max-width:1000px;
+    gap:clamp(24px,4vw,56px);
+    margin-top:50px;
+  }
+  .shop .card .plus{
+    font-size:40px;
+    right:26px;
+    bottom:20px;
+  }
+}
+
+/* ---------- ТЕЛЕФОН ---------- */
+@media (max-width:768px){
+  html,body{overflow-x:hidden}
+  section{padding-left:var(--pad);padding-right:var(--pad)}
+
+  /* --- COLLECTION --- */
+  .cards-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card-tall{aspect-ratio:3/4.3;min-width:0}
+  .card-img{height:66%}
+  .card-content{padding:8px 10px 28px}
+  .card-number{font-size:15px}
+  .card-title{font-size:12px;line-height:1.25}
+  .card-tall .arrow{left:10px;bottom:10px;width:22px}
+
+  /* --- ABOUT (перебиває десктопний блок) --- */
+  .about{
+    min-height:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+    grid-template-areas:"top top" "art text" "tea link";
+    gap:12px;
+    padding:28px var(--pad) 24px;
+    align-items:center;
+  }
+  .about-top{grid-area:top;grid-column:auto;text-align:right}
+  .about-top .title{font-size:54px}
+  .about .art{
+    grid-area:art;grid-column:auto;grid-row:auto;
+    position:relative;
+    width:100%;max-width:none;margin:0;
+    aspect-ratio:1/1;height:auto;
+    background-position:center;
+  }
+  .about-text{
+    grid-area:text;grid-column:auto;
+    margin:0;max-width:none;
+    font-size:14px;line-height:1.45;font-weight:450;
+    align-self:center;
+  }
+  .about .our-tea{
+    grid-area:tea;grid-column:auto;grid-row:auto;
+    font-size:42px;margin:0;align-self:end;
+  }
+  .about .link{
+    grid-area:link;grid-column:auto;grid-row:auto;
+    justify-self:end;align-self:end;
+    margin:0 0 6px;font-size:14px;gap:10px;
+  }
+
+  /* --- INGREDIENTS --- */
+  .ingredients{grid-template-columns:44px 1fr;padding-right:var(--pad)}
+  .ing-body{min-width:0}
+  .circles{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px 8px;
+    max-width:100%;
+    margin:0;
+    transform:none;
+  }
+  .ingredients .circle{
+    width:100%;max-width:100%;
+    height:auto;aspect-ratio:1/1;
+  }
+  .ing-item{min-width:0}
+  .ing-label{font-size:11px;white-space:normal;text-align:center}
+  .dashed-arrow{width:22px;height:16px;flex:none}
+  .ing-pointer{gap:3px}
+  .pos-top-left .ing-pointer,.pos-top-center .ing-pointer,.pos-top-right .ing-pointer{margin-bottom:4px}
+  .pos-bottom-left .ing-pointer,.pos-bottom-center .ing-pointer,.pos-bottom-right .ing-pointer{margin-top:4px}
+
+  /* --- SHOP --- */
+  .cards-3{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:100%;
+    margin:22px 0 0;
+    gap:12px;
+  }
+  .shop .card .plus{right:12px;bottom:8px;font-size:24px}
+
+  /* --- CHECKOUT --- */
+  .field{font-size:15px}
+  .lily .art{background-size:contain;background-position:left bottom}
+
+  /* --- FOOTER --- */
+  .footer{grid-template-columns:1fr 1fr;gap:18px 12px}
+  .footer .tagline{grid-column:1/-1;max-width:none}
+}
+
+/* дуже вузькі телефони */
+@media (max-width:420px){
+  .about-top .title{font-size:46px}
+  .about .our-tea{font-size:34px}
+  .about-text{font-size:13px}
+  .ing-label{font-size:10px}
+  .footer{grid-template-columns:1fr}
+}
+/* ===== INGREDIENTS: більший вертикальний заголовок ===== */
+
+/* ПК */
+.vertical{
+  font-size:clamp(80px,9vw,120px);
+  letter-spacing:.1em;
+}
+.ingredients{
+  grid-template-columns:clamp(110px,10vw,160px) 1fr;
+}
+
+/* Телефон */
+@media (max-width:768px){
+  .ingredients{
+    grid-template-columns:64px 1fr;
+  }
+  .vertical{
+    font-size:56px;
+    letter-spacing:.08em;
+    margin-top:10px;
+  }
+}
+
+/* Дуже вузькі телефони */
+@media (max-width:420px){
+  .ingredients{grid-template-columns:56px 1fr}
+  .vertical{font-size:48px}
+}
+/* ===== INGREDIENTS: мобільна версія, компактніше ===== */
+@media (max-width:768px){
+  .ingredients{
+    grid-template-columns:64px 1fr;
+    padding-bottom:120px;
+  }
+
+  /* слово вниз */
+  .vertical{
+    align-self:center;
+    margin-top:60px;
+    font-size:52px;
+  }
+
+  /* менші кружки: обмежуємо ширину сітки і центруємо */
+  .circles{
+    max-width:84%;
+    margin:0 auto;
+    gap:14px 6px;
+  }
+  .ingredients .circle{
+    width:100%;
+    aspect-ratio:1/1;
+    height:auto;
+  }
+
+  /* менша квітка */
+  .ingredients .art{
+    width:62vw;
+    height:280px;
+    background-position:right bottom;
+  }
+}
+
+@media (max-width:420px){
+  .ingredients{grid-template-columns:56px 1fr}
+  .vertical{font-size:46px;margin-top:50px}
+  .circles{max-width:88%}
+  .ingredients .art{width:66vw;height:240px}
+}
+/* ===== ПК: SHOP і INGREDIENTS ===== */
+@media (min-width:769px){
+
+  /* --- SHOP: слово більше, картки трохи менші --- */
+  .shop .title{
+    font-size:clamp(90px,10vw,80px);
+  }
+  .shop .label{
+    font-size:17px;
+  }
+  .cards-3{
+    max-width:820px;
+    gap:clamp(24px,4vw,52px);
+    margin-top:40px;
+  }
+  .shop .card .plus{
+    font-size:32px;
+    right:20px;
+    bottom:14px;
+  }
+
+  /* --- INGREDIENTS: кружки більші і по центру --- */
+  .ing-body{
+    display:flex;
+    flex-direction:column;
+    align-items:center;       /* центруємо весь блок по горизонталі */
+    justify-content:center;
+  }
+  .ing-body .label{
+    align-self:flex-start;    /* напис "04 / інгредієнти" лишається зліва */
+  }
+  .circles{
+    transform:none;           /* прибираємо старий зсув вправо */
+    margin:0 auto;
+    max-width:820px;
+    width:100%;
+    gap:50px 70px;
+  }
+  .ingredients .circle{
+    width:100%;
+    height:auto;
+    aspect-ratio:1/1;
+    max-width:230px;          /* розмір кружка */
+    margin:0 auto;
+  }
+  .ing-label{
+    font-size:17px;
+  }
+  .dashed-arrow{
+    width:52px;
+    height:34px;
+  }
+}
+/* ===== SHOP: назва й ціна під фото ===== */
+.product{display:flex;flex-direction:column;min-width:0}
+.product-info{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--black);
+}
+.product-name{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:26px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  line-height:1;
+}
+.product-price{
+  font-family:var(--text);
+  font-size:16px;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+/* ===== CHECKOUT: валідація форми ===== */
+.field-wrap{position:relative}
+.error{
+  position:absolute;
+  left:0;
+  top:calc(100% + 6px);
+  font-size:13px;
+  color:#c0392b;
+  min-height:1em;
+}
+.field.invalid{border-bottom-color:#c0392b}
+.field.valid{border-bottom-color:#2e7d32}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.form-status{font-size:15px;min-height:1.3em}
+.form-status.ok{color:#2e7d32}
+.form-status.fail{color:#c0392b}
+
+@media (max-width:768px){
+  .product-name{font-size:20px}
+  .product-price{font-size:14px}
+  .product-info{margin-top:8px;padding-top:6px}
+  .error{font-size:12px;top:calc(100% + 4px)}
+}
+/* SHOP: заголовок поверх гір */
+.shop .title,
+.shop .label{position:relative;z-index:2}
+
+/* SHOP: менші картки на ПК */
+@media (min-width:769px){
+  .cards-3{
+    max-width:640px;
+    gap:clamp(20px,3vw,40px);
+  }
+  .product-name{font-size:22px}
+  .product-price{font-size:15px}
+}
+
+/* ===== INGREDIENTS: картки з цінами ===== */
+.price-cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2.5vw,32px);
+  width:100%;
+  max-width:900px;
+  margin:70px auto 0;
+  position:relative;
+  z-index:2;
+}
+.price-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  padding:24px 24px 24px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  transition:transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+}
+.price-card:hover{
+  transform:translateY(-8px);   /* картка трохи піднімається */
+  background:var(--grey);       /* фон змінюється */
+  box-shadow:0 14px 30px rgba(0,0,0,.12);
+}
+.price-card.featured{
+  border-color:var(--black);
+  box-shadow:0 0 0 1px var(--black);
+  background:#f6f6f6;
+}
+.price-card.featured:hover{background:var(--grey)}
+.price-badge{
+  position:absolute;
+  top:-14px;
+  left:22px;
+  background:var(--black);
+  color:#fff;
+  font-size:12px;
+  padding:5px 14px;
+  border-radius:999px;
+  letter-spacing:.03em;
+}
+.price-name{
+  font-family:var(--text);
+  font-weight:500;
+  font-size:18px;
+}
+.price-amount{
+  font-family:var(--display);
+  font-size:52px;
+  line-height:1;
+  margin:8px 0 20px;
+}
+.price-amount span{font-family:var(--text);font-size:15px}
+.price-list{margin-bottom:28px}
+.price-list li{
+  position:relative;
+  padding-left:18px;
+  margin-bottom:10px;
+  font-size:15px;
+}
+.price-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:.5em;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--black);
+}
+.price-btn{
+  margin-top:auto;              /* кнопки на одній лінії */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:44px;
+  border:1px solid var(--black);
+  border-radius:999px;
+  font-size:16px;
+  transition:background-color .2s, color .2s;
+}
+.price-btn:hover{background:var(--black);color:#fff}
+.price-card.featured .price-btn{background:var(--black);color:#fff}
+.price-card.featured .price-btn:hover{background:#fff;color:var(--black)}
+
+/* Телефон: картки в стовпчик, виділена — першою */
+@media (max-width:768px){
+  .price-cards{grid-template-columns:1fr;margin-top:50px;gap:26px}
+  .price-card.featured{order:-1}
+  .price-card:hover{transform:translateY(-4px)}
+}
+/* INGREDIENTS: картки по центру блоку */
+.price-cards{
+  margin:auto;      /* по центру між написом і низом секції */
+}
+@media (max-width:768px){
+  .price-cards{margin:30px 0 0}
+}
+/* ===== INGREDIENTS: картки на планшеті й телефоні ===== */
+
+/* Планшет: три картки в ряд, але компактніші */
+@media (max-width:1024px){
+  .price-cards{gap:14px}
+  .price-card{padding:22px 16px 18px}
+  .price-amount{font-size:42px;margin:6px 0 14px}
+  .price-list li{font-size:14px;margin-bottom:8px}
+  .price-name{font-size:16px}
+}
+
+/* Телефон: компактний стовпчик, слово зверху */
+@media (max-width:768px){
+  .vertical{
+    align-self:start;     /* слово нагорі, поруч із написом 04 */
+    margin-top:0;
+    font-size:44px;
+  }
+  .price-cards{
+    grid-template-columns:1fr;
+    max-width:100%;
+    margin:24px 0 0;
+    gap:22px;
+  }
+  .price-card{padding:18px 16px 16px;border-radius:16px}
+  .price-card:hover{transform:translateY(-3px)}
+  .price-name{font-size:16px}
+  .price-amount{font-size:38px;margin:4px 0 12px}
+  .price-amount span{font-size:13px}
+  .price-list{margin-bottom:16px}
+  .price-list li{font-size:13px;margin-bottom:6px;padding-left:16px}
+  .price-btn{height:38px;font-size:14px}
+  .price-badge{top:-12px;font-size:11px;padding:4px 12px}
+  .ingredients{padding-bottom:140px}
+}
+/* ===== INGREDIENTS: піднімаємо картки + таблиця ===== */
+@media (min-width:769px){
+  .ing-body{justify-content:flex-start}   /* замість центрування по вертикалі */
+  .price-cards{margin:50px auto 0}        /* картки вище */
+}
+
+.ing-table-wrap{
+  width:100%;
+  max-width:820px;
+  margin:44px auto 0;
+  position:relative;
+  z-index:2;
+  overflow-x:auto;
+}
+.ing-table{
+  width:100%;
+  border-collapse:collapse;
+  font-family:var(--text);
+  font-size:15px;
+}
+.ing-table caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--display);
+  font-size:28px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding-bottom:10px;
+}
+.ing-table th{
+  text-align:left;
+  font-weight:500;
+  font-size:13px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:10px 14px;
+  border-top:2px solid var(--black);
+  border-bottom:1px solid var(--black);
+}
+.ing-table td{
+  padding:10px 14px;
+  border-bottom:1px solid var(--line);
+}
+.ing-table tbody tr{transition:background-color .2s}
+.ing-table tbody tr:hover{background:var(--grey)}
+.ing-table td:first-child{font-weight:500}
+
+@media (max-width:768px){
+  .ing-table-wrap{margin-top:30px}
+  .ing-table{font-size:13px}
+  .ing-table caption{font-size:22px}
+  .ing-table th,.ing-table td{padding:8px 8px}
+}
+/* ===== INGREDIENTS: таблиця на всю ширину ===== */
+.ingredients .ing-table-wrap{
+  grid-column:1 / -1;      /* на обидві колонки сітки */
+  width:100%;
+  max-width:none;
+  margin:50px 0 0;
+  padding-right:var(--pad);
+  overflow:visible;
+  position:relative;
+  z-index:2;
+}
+.ingredients .ing-table{
+  width:100%;
+  table-layout:auto;
+}
+.ingredients .ing-table td:nth-child(1){width:30%}
+
+@media (max-width:768px){
+  .ingredients .ing-table-wrap{margin-top:30px;padding-right:0}
+  .ingredients .ing-table{font-size:13px}
+  .ingredients .ing-table th,
+  .ingredients .ing-table td{padding:8px 6px}
+}
+/* ===== РЕЄСТРАЦІЯ / ЗАМОВЛЕННЯ ===== */
+.checkout-wrap > div:last-child{align-items:center}
+
+.form.reg{
+  width:100%;
+  max-width:380px;
+  margin:0 auto;
+  gap:16px;
+  padding:28px 28px 22px;
+  background:#f6f3ec;              /* кремовий, як папір */
+  border:1px solid var(--line);
+  border-radius:20px;              /* як у карток з цінами */
+  box-shadow:0 10px 30px rgba(0,0,0,.06);
+}
+
+.reg-title{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(40px,4vw,48px);
+  line-height:.95;
+  text-transform:uppercase;
+  text-align:center;
+  letter-spacing:.08em;
+}
+.reg-title::after{                 /* тонка зелена лінія під заголовком */
+  content:"";
+  display:block;
+  width:44px;
+  height:2px;
+  background:#7d8b68;
+  margin:12px auto 0;
+}
+
+.reg-sub{
+  text-align:center;
+  font-size:14px;
+  line-height:1.4;
+  margin-top:-4px;
+  color:#4a4a4a;
+}
+
+.reg .field-wrap label{
+  display:block;
+  font-size:13px;
+  letter-spacing:.03em;
+  margin-bottom:6px;
+  color:#4a4a4a;
+}
+
+.reg .field{
+  border:1px solid #cfc9bb;
+  border-radius:12px;
+  padding:11px 14px;
+  font:16px var(--text);
+  background:#fff;
+  transition:border-color .2s, box-shadow .2s;
+}
+.reg .field::placeholder{color:#a8a395}
+.reg .field:focus{
+  outline:none;
+  border-color:#7d8b68;
+  box-shadow:0 0 0 3px rgba(125,139,104,.2);
+}
+.reg .field.invalid{border-color:#c0392b}
+.reg .field.valid{border-color:#7d8b68}
+
+.reg .error{
+  position:static;
+  display:block;
+  margin-top:5px;
+  min-height:0;
+  font-size:12px;
+}
+.reg .error:empty{display:none}
+
+.reg .btn{
+  margin-top:4px;
+  height:46px;
+  background:#4d5a3c;              /* глибокий шавлієвий */
+  border-radius:999px;
+  transition:background-color .2s, transform .2s;
+}
+.reg .btn:hover{background:#000;transform:translateY(-2px)}
+
+.reg .form-status{text-align:center;font-size:14px}
+.reg-note{
+  text-align:center;
+  font-size:12px;
+  color:#7a7a7a;
+}
+
+/* Футер завжди на всю ширину під блоком */
+.checkout .footer{
+  position:relative;
+  z-index:3;
+  width:auto;
+}
+
+@media (max-width:768px){
+  .form.reg{
+    max-width:none;
+    padding:22px 16px 18px;
+    gap:14px;
+  }
+  .reg-title{font-size:38px}
+  .reg-sub{font-size:13px}
+}
+/* ===== CHECKOUT ===== */
+.checkout{padding-bottom:0;overflow:hidden}
+
+.checkout .checkout-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  min-height:0;
+  align-items:stretch;
+  padding:30px 0 70px;
+}
+
+/* лілія: менша, без білого фону */
+.checkout .lily{position:relative;min-height:420px}
+.checkout .lily .art{
+  left:0;top:0;bottom:0;
+  width:100%;
+  max-width:340px;
+  background-image:url('img/lily.png');
+  background-size:contain;
+  background-position:left center;
+  mix-blend-mode:multiply;
+}
+
+/* права колонка */
+.checkout .checkout-wrap > div.order-col:last-child{
+  display:flex !important;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:40px;
+  width:100%;
+  max-width:480px;
+  margin-left:auto;
+  margin-right:clamp(0px,4vw,60px);
+}
+
+.order{display:flex;flex-direction:column;gap:26px}
+
+/* вибір суміші */
+.blend{border:0;padding:0;min-width:0}
+.blend legend,
+.o-wrap label{
+  display:block;
+  padding:0;
+  font-size:13px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.blend legend{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{
+  display:inline-block;
+  padding:9px 20px;
+  border:1px solid var(--black);
+  border-radius:999px;
+  font-size:14px;
+  transition:background-color .2s,color .2s;
+}
+.chips label:hover span{background:var(--grey)}
+.chips input:checked + span{background:var(--black);color:#fff}
+.chips input:focus-visible + span{outline:2px solid var(--black);outline-offset:3px}
+
+/* поля */
+.o-wrap{position:relative}
+.o-wrap label{margin-bottom:2px}
+.o-field{
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--black);
+  border-radius:0;
+  background:none;
+  padding:8px 0 12px;
+  font:18px var(--text);
+  transition:box-shadow .2s,border-color .2s;
+}
+.o-field::placeholder{color:#a3a3a3}
+.o-field:focus{outline:none;box-shadow:0 1px 0 var(--black)}
+.o-field.invalid{border-bottom-color:#c0392b;box-shadow:0 1px 0 #c0392b}
+.order .error{position:static;display:block;margin-top:6px;min-height:0;font-size:12px}
+.order .error:empty{display:none}
+
+/* кнопка */
+.o-btn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:56px;
+  padding:0 24px;
+  background:var(--black);
+  color:#fff;
+  border:1px solid var(--black);
+  font:16px var(--text);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  cursor:pointer;
+  transition:background-color .25s,color .25s;
+}
+.o-btn .arrow{transition:transform .25s}
+.o-btn:hover{background:#fff;color:var(--black)}
+.o-btn:hover .arrow{transform:translateX(6px)}
+.o-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.order .form-status{font-size:14px;min-height:1.3em;margin-top:-10px}
+.order-note{font-size:13px;color:#6b6b6b;margin-top:-14px}
+
+.checkout .your-tea{
+  font-size:clamp(56px,7vw,80px);
+  text-align:right;
+  margin:0;
+  line-height:.9;
+}
+
+/* футер: внизу, на всю ширину */
+.checkout .footer{
+  position:relative;
+  z-index:3;
+  width:auto;
+  margin:0 calc(var(--pad) * -1);
+  padding:36px var(--pad) 40px;
+}
+
+/* телефон */
+@media (max-width:768px){
+  .checkout .checkout-wrap{grid-template-columns:1fr;gap:24px;padding:10px 0 30px}
+  .checkout .checkout-wrap > div.order-col:last-child{
+    grid-column:1;grid-row:1;
+    max-width:none;margin:0;gap:28px;
+  }
+  .checkout .lily{grid-column:1;grid-row:2;margin-left:0;min-height:240px}
+  .checkout .lily .art{max-width:240px}
+  .o-field{font-size:16px}
+  .checkout .your-tea{font-size:48px}
+}
+/* ===== CHECKOUT: форма по центру, лілія більша ===== */
+@media (min-width:769px){
+  .checkout .checkout-wrap{
+    display:block;
+    position:relative;
+    min-height:640px;
+    padding:30px 0 70px;
+  }
+
+  /* лілія зліва, велика */
+  .checkout .lily{
+    position:absolute;
+    left:calc(var(--pad) * -1);
+    top:0;
+    bottom:0;
+    width:min(46vw,640px);
+    min-height:0;
+  }
+  .checkout .lily .art{
+    left:0;top:0;bottom:0;
+    width:100%;
+    max-width:none;
+    background-size:contain;
+    background-position:left center;
+    mix-blend-mode:multiply;
+  }
+
+  /* форма точно по центру */
+  .checkout .checkout-wrap > div.order-col:last-child{
+    position:relative;
+    z-index:2;
+    display:flex !important;
+    flex-direction:column;
+    align-items:center;
+    gap:36px;
+    width:100%;
+    max-width:460px;
+    margin:0 auto;
+  }
+  .checkout .order{width:100%}
+
+  /* YOUR TEA по центру під формою */
+  .checkout .your-tea{
+    text-align:right;
+    align-self:flex-end;
+    margin-top:auto;
+  }
+}
+
+/* на вузьких ноутбуках лілія не заважає формі */
+@media (min-width:769px) and (max-width:1200px){
+  .checkout .lily{width:34vw;opacity:.9}
+}
+
+/* телефон: лілія більша */
+@media (max-width:768px){
+  .checkout .lily{min-height:320px}
+  .checkout .lily .art{max-width:320px}
+}
+/* ===== CHECKOUT: форма трохи правіше від центру ===== */
+@media (min-width:769px){
+  .checkout .checkout-wrap > div.order-col:last-child{
+    margin-left:auto;
+    margin-right:auto;
+    transform:translateX(clamp(40px,6vw,110px));
+  }
+}
+@media (min-width: 769px) {
+    .checkout .checkout-wrap > div.order-col:last-child .your-tea {
+        display: block !important;
+        text-align: right !important;
+        align-self: flex-end !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        position: relative !important;
+        left: 0 !important;
+    }
+}
+/* =====================================================
+   ФІНАЛЬНІ ПРАВКИ: бейдж, YOUR TEA, анімації
+   ===================================================== */
+
+/* ---------- Бейдж "Найпопулярніший" тільки над середньою карткою ---------- */
+.price-card{position:relative}
+.price-badge{position:absolute;top:-14px;left:22px}
+
+/* ---------- YOUR TEA внизу справа (ПК) ---------- */
+@media (min-width:769px){
+  .checkout .checkout-wrap{ position:relative; min-height:680px; }
+
+  .checkout .checkout-wrap > div.order-col:last-child{
+    position:static !important;
+    transform:none !important;
+    margin-left:calc(50% - 230px + clamp(40px,6vw,110px)) !important;
+    margin-right:0 !important;
+  }
+
+  .checkout .your-tea{
+    position:absolute !important;
+    right:0 !important;
+    bottom:10px !important;
+    left:auto !important;
+    margin:0 !important;
+    text-align:right !important;
+  }
+}
+
+/* ---------- АНІМАЦІЇ ---------- */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:none}
+}
+@keyframes pop{
+  0%{transform:scale(.85)}
+  60%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+@keyframes nudge{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(6px)}
+}
+
+/* 1. Поява при скролі (клас .reveal додає JS) */
+.js .reveal:not(.in-view){opacity:0}
+.reveal.in-view{
+  animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards;
+}
+
+/* 2. Hero при завантаженні */
+.hero-text > *{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero-text > :nth-child(1){animation-delay:.1s}
+.hero-text > :nth-child(2){animation-delay:.25s}
+.hero-text > :nth-child(3){animation-delay:.45s}
+.hero-text > :nth-child(4){animation-delay:.6s}
+.header{animation:fadeUp .7s ease backwards}
+
+/* 3. Колекція: zoom картинки і стрілка */
+.card-img{transition:transform .6s ease}
+.card-tall:hover .card-img{transform:scale(1.07)}
+.card .arrow,.link .arrow{transition:transform .3s ease}
+.card-tall:hover .arrow,.link:hover .arrow{transform:translateX(8px)}
+
+/* 4. Меню: підкреслення, що виїжджає */
+.nav a{position:relative}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:-4px;
+  width:100%;height:1px;background:#000;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s ease;
+}
+.nav a:hover::after{transform:scaleX(1)}
+.icons svg{transition:transform .25s ease}
+.icons svg:hover{transform:scale(1.2)}
+
+/* 5. Магазин */
+.product .card{transition:transform .4s ease,box-shadow .4s ease}
+.product:hover .card{transform:translateY(-8px);box-shadow:0 16px 30px rgba(0,0,0,.12)}
+.plus{transition:transform .3s ease}
+.plus:hover{transform:rotate(90deg) scale(1.25)}
+
+/* 6. Форма */
+.chips input:checked + span{animation:pop .35s ease}
+.o-btn .arrow{animation:nudge 1.6s ease-in-out infinite}
+.o-btn:hover .arrow{animation:none;transform:translateX(6px)}
+
+/* Фонові картинки без анімації */
+.hero-art .art,
+.about .art,
+.ingredients .art,
+.checkout .lily .art,
+.shop .smoke,
+.shop .mountains{animation:none !important}
+
+/* Для користувачів, які вимкнули анімації */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .js .reveal:not(.in-view){opacity:1}
+}
+/* HERO (ПК): квітка вище, до самого верху секції */
+@media (min-width:769px){
+  .hero-art .art{
+    top:-140px !important;                 /* піднімає квітку; збільшуйте число, щоб підняти ще вище */
+    background-position:center top !important;
+    background-size:cover !important;
+  }
+}
+/* =====================================================
+   АНІМАЦІЇ v2 + ТЕЛЕФОН
+   (додано в самий кінець — усе, що вище, не змінювалось)
+   ===================================================== */
+:root{--ease-out:cubic-bezier(.16,1,.3,1)}
+
+@keyframes revealUp{
+  from{opacity:0;transform:translateY(36px)}
+  to{opacity:1;transform:none}
+}
+@keyframes revealZoom{
+  from{opacity:0;transform:translateY(28px) scale(.94)}
+  to{opacity:1;transform:none}
+}
+@keyframes revealWipe{            /* великі заголовки "виростають" знизу */
+  from{opacity:0;clip-path:inset(100% -20% -20% -20%);transform:translateY(24px)}
+  to{opacity:1;clip-path:inset(-20% -20% -20% -20%);transform:none}
+}
+@keyframes revealFade{            /* для INGREDIENTS (він повернутий, тому без transform) */
+  from{opacity:0;clip-path:inset(0 0 100% 0)}
+  to{opacity:1;clip-path:inset(-10% -10% -10% -10%)}
+}
+@keyframes revealRow{from{opacity:0}to{opacity:1}}
+
+/* тип анімації задає JS через data-anim */
+.reveal.in-view{animation-duration:.9s;animation-timing-function:var(--ease-out)}
+.reveal.in-view[data-anim="up"]{animation-name:revealUp}
+.reveal.in-view[data-anim="zoom"]{animation-name:revealZoom;animation-duration:1s}
+.reveal.in-view[data-anim="wipe"]{animation-name:revealWipe;animation-duration:1.1s}
+.reveal.in-view[data-anim="fade"]{animation-name:revealFade;animation-duration:1.3s}
+.reveal.in-view[data-anim="row"]{animation-name:revealRow;animation-duration:.6s}
+
+/* HERO: заголовок з'являється так само, як інші великі заголовки */
+.hero-text > .title{animation-name:revealWipe;animation-duration:1.1s;animation-timing-function:var(--ease-out)}
+
+/* Плавніші переходи для натискань */
+.o-btn{transition:background-color .25s,color .25s,transform .15s}
+.chips span{transition:background-color .2s,color .2s,transform .15s}
+
+/* Магазин: "+" і кошик */
+@keyframes plusPop{
+  0%{transform:scale(1)}
+  40%{transform:rotate(90deg) scale(1.5)}
+  100%{transform:rotate(180deg) scale(1)}
+}
+.plus.added{animation:plusPop .5s var(--ease-out)}
+@keyframes cartBump{
+  0%,100%{transform:none}
+  30%{transform:scale(1.35) rotate(-8deg)}
+  60%{transform:scale(.95) rotate(4deg)}
+}
+.icons svg.bump{animation:cartBump .55s ease}
+
+/* Форма: поле з помилкою "трясеться", статус плавно з'являється */
+@keyframes shake{
+  0%,100%{transform:none}
+  20%{transform:translateX(-7px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(2px)}
+}
+.o-wrap.shake{animation:shake .45s ease}
+@keyframes statusIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+.form-status.show{animation:statusIn .4s var(--ease-out)}
+
+/* Прибираємо синю/сіру підсвітку тапу на телефоні */
+.card-tall,.product,.price-card,.price-btn,.o-btn,.plus,.chips label,.link,.burger,.nav a{
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ---------- ТЕЛЕФОН: меню ---------- */
+@keyframes menuDrop{
+  from{opacity:0;transform:translateY(-10px)}
+  to{opacity:1;transform:none}
+}
+@media (max-width:768px){
+  #menu:checked ~ .nav{animation:menuDrop .35s var(--ease-out)}
+  #menu:checked ~ .nav a{animation:revealUp .45s var(--ease-out) backwards}
+  #menu:checked ~ .nav a:nth-child(2){animation-delay:.06s}
+  #menu:checked ~ .nav a:nth-child(3){animation-delay:.12s}
+
+  /* бургер перетворюється на хрестик */
+  .burger span,.burger::before,.burger::after{transition:transform .3s var(--ease-out),opacity .2s}
+  #menu:checked ~ .icons .burger::before{transform:translateY(9px) rotate(45deg)}
+  #menu:checked ~ .icons .burger::after{transform:translateY(-9px) rotate(-45deg)}
+  #menu:checked ~ .icons .burger span{opacity:0}
+}
+
+/* ---------- СЕНСОРНІ ЕКРАНИ ----------
+   На телефоні :hover "залипає" після тапу (картка лишається піднятою,
+   кнопка — білою). Вимикаємо hover і даємо ефект на момент натискання. */
+@media (hover:none){
+  .card-tall:hover .card-img{transform:none}
+  .card-tall:hover .arrow,.link:hover .arrow{transform:none}
+  .nav a:hover::after{transform:scaleX(0)}
+  .icons svg:hover{transform:none}
+  .product:hover .card{transform:none;box-shadow:none}
+  .plus:hover{transform:none}
+  .price-card:hover{transform:none;background:#fff;box-shadow:none}
+  .price-card.featured:hover{background:#f6f6f6;box-shadow:0 0 0 1px var(--black)}
+  .price-btn:hover{background:transparent;color:inherit}
+  .price-card.featured .price-btn:hover{background:var(--black);color:#fff}
+  .o-btn:hover{background:var(--black);color:#fff}
+  .o-btn:hover .arrow{animation:nudge 1.6s ease-in-out infinite;transform:none}
+  .chips label:hover input:not(:checked) + span{background:transparent}
+  .ing-table tbody tr:hover{background:transparent}
+
+  /* ефект при натисканні */
+  .card-tall:active .card-img{transform:scale(1.05)}
+  .card-tall:active .arrow,.link:active .arrow{transform:translateX(8px)}
+  .product:active .card{transform:scale(.97)}
+  .price-card:active,
+  .price-card.featured:active{transform:scale(.98);background:var(--grey)}
+  .price-btn:active{background:var(--black);color:#fff}
+  .o-btn:active{transform:scale(.98)}
+  .plus:active{transform:rotate(90deg) scale(1.2)}
+  .chips label:active span{transform:scale(.94)}
+  .ing-table tbody tr:active{background:var(--grey)}
+}
+
+/* =====================================================
+   ТЕЛЕФОН = ЯК НА ПК
+   Той самий макет, що й на комп'ютері, лише пропорційно зменшений.
+   (Цей блок має бути останнім у файлі)
+   ===================================================== */
+@media (max-width:768px){
+
+  /* ---------- 01 HERO: текст зліва, квітка справа ---------- */
+  .hero{display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto 1fr;min-height:auto;padding-bottom:0}
+  .hero-text{position:relative;z-index:2;padding:18px 0 34px}
+  .hero h1{font-size:clamp(54px,15vw,100px);margin:14px 0 0 clamp(0px,3vw,24px)}
+  .hero-text p{max-width:none;margin-top:16px;font-size:clamp(13px,3.4vw,16px)}
+  .hero-text .link{white-space:nowrap;margin-top:auto;padding-top:28px;font-size:clamp(13px,3.4vw,16px)}
+  .hero-art{position:relative;top:auto;right:auto;bottom:auto;width:auto;min-height:0;margin:0 calc(var(--pad) * -1) 0 0;z-index:1}
+  .hero-art .art{inset:-40px 0 0 -30px;background-size:cover;background-position:left center}
+
+  /* ---------- 03 ABOUT: квітка зліва, текст справа ---------- */
+  .about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto 1fr auto;
+    grid-template-areas:none;
+    column-gap:16px;row-gap:0;
+    min-height:auto;
+    padding:28px var(--pad) 24px;
+    align-items:stretch;
+  }
+  .about .art{
+    grid-area:1/1/4/2;
+    position:relative;
+    width:calc(100% + var(--pad));max-width:none;height:auto;
+    aspect-ratio:1/1;
+    margin:0 0 0 calc(var(--pad) * -1);
+    align-self:center;
+    background-position:left center;
+  }
+  .about-top{grid-area:1/2/2/3;text-align:right;padding-top:0}
+  .about-top .title{font-size:clamp(44px,12vw,80px)}
+  .about-top .label{margin-right:4px}
+  .about-text{grid-area:2/2/3/3;align-self:end;margin:24px 0;max-width:none;font-size:clamp(12px,3.3vw,16px);line-height:1.45}
+  .about .our-tea{grid-area:3/1/4/2;align-self:end;margin:0;font-size:clamp(32px,9vw,56px)}
+  .about .link{grid-area:3/2/4/3;justify-self:end;align-self:end;margin:0 0 4px;font-size:clamp(12px,3.3vw,16px);gap:8px;white-space:nowrap}
+
+  /* ---------- 04 INGREDIENTS: 3 картки в ряд, квітка за ними ---------- */
+  .ingredients{grid-template-columns:clamp(44px,11vw,90px) 1fr;min-height:auto;padding:28px var(--pad) 40px}
+  .vertical{align-self:center;justify-self:center;margin:0;font-size:clamp(40px,11vw,80px)}
+  .ing-body{display:flex;flex-direction:column;align-items:center;min-width:0}
+  .ing-body .label{align-self:flex-start;margin-bottom:0}
+
+  .price-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,16px);max-width:100%;margin:30px 0 0}
+  .price-card{padding:clamp(14px,3vw,22px) clamp(8px,2vw,16px) clamp(10px,2.4vw,18px);border-radius:clamp(10px,3vw,18px)}
+  .price-card.featured{order:0}
+  .price-badge{top:-10px;left:50%;transform:translateX(-50%);font-size:clamp(8px,2.1vw,11px);padding:3px 8px;white-space:nowrap}
+  .price-name{font-size:clamp(11px,3vw,16px)}
+  .price-amount{font-size:clamp(26px,7.5vw,44px);margin:4px 0 10px}
+  .price-amount span{font-size:clamp(10px,2.6vw,14px)}
+  .price-list{margin-bottom:12px}
+  .price-list li{font-size:clamp(9.5px,2.5vw,13px);line-height:1.3;padding-left:10px;margin-bottom:5px}
+  .price-list li::before{width:4px;height:4px;top:.55em}
+  .price-btn{height:clamp(28px,7vw,40px);font-size:clamp(10px,2.7vw,14px)}
+
+  .ingredients .art{top:0;bottom:0;right:0;height:auto;width:55vw;background-position:right bottom;background-size:contain}
+  .ingredients .ing-table-wrap{margin-top:30px;padding-right:0}
+
+  /* ---------- 05 SHOP: 3 картки в ряд, гори знизу ---------- */
+  .shop{min-height:auto;padding-bottom:clamp(90px,30vw,200px)}
+  .shop .title{font-size:clamp(48px,14vw,90px)}
+  .cards-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px;margin:24px auto 0;gap:clamp(10px,3vw,30px)}
+  .product-info{flex-wrap:wrap;gap:2px 6px;margin-top:8px;padding-top:6px}
+  .product-name{font-size:clamp(12px,3.4vw,20px)}
+  .product-price{font-size:clamp(10px,2.8vw,14px)}
+  .shop .card .plus{right:8px;bottom:4px;font-size:clamp(18px,5vw,28px)}
+  .shop .mountains{height:75%;background-size:100% auto;background-position:center bottom}
+  .shop .smoke{width:clamp(60px,18vw,160px);height:clamp(150px,40vw,300px)}
+
+  /* ---------- 06 CHECKOUT: лілія зліва, форма праворуч, YOUR TEA внизу справа ---------- */
+  .checkout .checkout-wrap{display:block;position:relative;min-height:0;padding:20px 0 clamp(64px,16vw,100px)}
+  .checkout .lily{position:absolute;left:calc(var(--pad) * -1);top:0;bottom:0;width:42vw;min-height:0;margin:0;pointer-events:none}
+  .checkout .lily .art{left:0;top:0;bottom:0;width:100%;max-width:none;background-size:contain;background-position:left center}
+  .checkout .checkout-wrap > div.order-col:last-child{
+    position:static;display:flex !important;flex-direction:column;
+    width:auto;max-width:none;margin:0 0 0 36%;gap:20px;transform:none;
+  }
+  .checkout .order{position:relative;z-index:2;width:100%;gap:18px}
+  .chips{gap:6px}
+  .chips span{padding:6px 12px;font-size:12px}
+  .o-field{font-size:14px}
+  .o-btn{height:46px;padding:0 16px;font-size:13px}
+  .order-note{font-size:11px}
+  .checkout .your-tea{position:absolute;right:0;bottom:10px;margin:0;text-align:right;font-size:clamp(36px,10vw,64px)}
+
+  /* ---------- FOOTER: 3 колонки, як на ПК ---------- */
+  .footer{grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+  .footer .tagline{grid-column:auto;max-width:none;font-size:clamp(13px,3.6vw,20px)}
+  .footer h3{font-size:clamp(13px,3.6vw,20px)}
+  .footer li{font-size:clamp(11px,3vw,16px);padding-left:12px;overflow-wrap:anywhere}
+  .footer li::before{width:5px;height:5px}
+}
+
+/* COLLECTION: 4 картки в ряд, коли екран дозволяє (на вузьких — 2×2, інакше текст не прочитати) */
+@media (min-width:520px) and (max-width:768px){
+  .cards-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .card-number{font-size:13px}
+  .card-title{font-size:10.5px}
+}
