@@ -1702,3 +1702,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .card-number{font-size:13px}
   .card-title{font-size:10.5px}
 }
+/* ТЕЛЕФОН: квітка в HERO одразу під меню, того ж розміру, що й була */
+@media (max-width:768px){
+  .hero-art{
+    top:72px;      /* верх квітки — одразу під меню */
+    bottom:48px;   /* низ блоку теж піднімаємо, щоб квітка не збільшувалась */
+  }
+}
